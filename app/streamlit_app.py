@@ -114,6 +114,57 @@ def _cover_html(isbn: str, title: str) -> str:
     )
 
 
+def _apply_theme(dark_mode: bool) -> None:
+    """Apply the selected app palette while leaving Streamlit's controls native."""
+    if dark_mode:
+        background = "#0e1117"
+        surface = "#1b2230"
+        text = "#f1f5f9"
+        muted = "#a8b3c2"
+        border = "#344154"
+    else:
+        background = "#ffffff"
+        surface = "#f8fafc"
+        text = "#172033"
+        muted = "#526176"
+        border = "#dbe3ed"
+
+    st.markdown(
+        f"""
+        <style>
+        :root {{
+            color-scheme: {"dark" if dark_mode else "light"};
+            --bookrec-bg: {background};
+            --bookrec-surface: {surface};
+            --bookrec-text: {text};
+            --bookrec-muted: {muted};
+            --bookrec-border: {border};
+        }}
+        .stApp, [data-testid="stHeader"] {{ background: var(--bookrec-bg); }}
+        [data-testid="stSidebar"] > div {{ background: var(--bookrec-surface); }}
+        [data-testid="stAppViewContainer"] {{ background: var(--bookrec-bg); }}
+        [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li, [data-testid="stWidgetLabel"] p,
+        [data-testid="stCaptionContainer"], [data-testid="stTitle"],
+        [data-testid="stSubheader"], [data-testid="stHeader"] {{ color: var(--bookrec-text); }}
+        [data-testid="stCaptionContainer"] {{ color: var(--bookrec-muted); }}
+        [data-testid="stVerticalBlockBorderWrapper"] {{
+            background: var(--bookrec-surface);
+            border-color: var(--bookrec-border);
+        }}
+        [data-testid="stTextInput"] input, [data-testid="stSelectbox"] div[role="combobox"],
+        [data-testid="stMultiSelect"] div[role="combobox"] {{
+            background: var(--bookrec-surface);
+            color: var(--bookrec-text);
+            border-color: var(--bookrec-border);
+        }}
+        [data-testid="stExpander"] {{ border-color: var(--bookrec-border); }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Book Recommendation Engine",
@@ -138,6 +189,7 @@ def main() -> None:
 
     with st.sidebar:
         st.header("Settings")
+        dark_mode = st.toggle("Dark mode", value=False, key="dark_mode")
         model_label = st.selectbox("Model", list(MODEL_LABELS.keys()), index=0)
         model_key = MODEL_LABELS[model_label]
 
@@ -159,6 +211,8 @@ def main() -> None:
         st.divider()
         st.metric("Catalog books", f"{bundle.matrix.shape[0]:,}")
         st.metric("Active readers", f"{bundle.matrix.shape[1]:,}")
+
+    _apply_theme(dark_mode)
 
     mode = st.radio(
         "Query mode",
