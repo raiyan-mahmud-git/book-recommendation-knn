@@ -147,7 +147,16 @@ def _apply_theme(dark_mode: bool) -> None:
         [data-testid="stMarkdownContainer"] li, [data-testid="stWidgetLabel"] p,
         [data-testid="stCaptionContainer"], [data-testid="stTitle"],
         [data-testid="stSubheader"], [data-testid="stHeader"] {{ color: var(--bookrec-text); }}
-        [data-testid="stCaptionContainer"] {{ color: var(--bookrec-muted); }}
+        [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li {{ font-size: 1.35rem; line-height: 1.6; }}
+        [data-testid="stCaptionContainer"] {{ color: var(--bookrec-muted); font-size: 1.25rem; }}
+        [data-testid="stWidgetLabel"] p {{ font-size: 1.3rem; }}
+        [data-testid="stTitle"] h1 {{ font-size: 3.2rem; }}
+        [data-testid="stSubheader"] h2 {{ font-size: 2.15rem; }}
+        [data-testid="stTextInput"] input, [data-testid="stSelectbox"] div[role="combobox"],
+        [data-testid="stMultiSelect"] div[role="combobox"] {{ font-size: 1.3rem; }}
+        [data-testid="stMetricValue"] {{ font-size: 2rem; }}
+        [data-testid="stProgress"] p {{ font-size: 1.1rem; }}
         [data-testid="stVerticalBlockBorderWrapper"] {{
             background: var(--bookrec-surface);
             border-color: var(--bookrec-border);
