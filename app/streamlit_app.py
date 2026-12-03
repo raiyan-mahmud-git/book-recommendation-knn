@@ -157,6 +157,22 @@ def _apply_theme(dark_mode: bool) -> None:
         [data-testid="stMultiSelect"] div[role="combobox"] {{ font-size: 1.3rem; }}
         [data-testid="stMetricValue"] {{ font-size: 2rem; }}
         [data-testid="stProgress"] p {{ font-size: 1.1rem; }}
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li {{
+            font-size: 1rem;
+            line-height: 1.45;
+        }}
+        [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{ font-size: 0.9rem; }}
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {{ font-size: 1rem; }}
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] div[role="combobox"],
+        [data-testid="stSidebar"] [data-testid="stMultiSelect"] div[role="combobox"] {{
+            font-size: 1rem;
+        }}
+        [data-testid="stSidebar"] [data-testid="stMetricValue"] {{ font-size: 1.5rem; }}
+        [data-testid="stSidebar"] [data-testid="stMetricLabel"] {{ font-size: 0.9rem; }}
+        [data-testid="stSidebar"] [data-testid="stHeader"] h1,
+        [data-testid="stSidebar"] [data-testid="stHeader"] h2 {{ font-size: 1.5rem; }}
         [data-testid="stVerticalBlockBorderWrapper"] {{
             background: var(--bookrec-surface);
             border-color: var(--bookrec-border);
