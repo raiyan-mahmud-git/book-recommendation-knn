@@ -18,9 +18,8 @@ ARTIFACTS_DIR = Path(__file__).resolve().parent.parent / "app" / "artifacts"
 def test_streamlit_app_loads_and_recommends_five() -> None:
     at = AppTest.from_file(str(APP_PATH), default_timeout=15).run()
     assert not at.exception
-    assert len(at.info) == 1  # Friendly empty state prompt
+    assert len(at.info) == 1
 
-    # Set slider k=5 and select a book
     at.slider[0].set_value(5)
     at.selectbox[0].select("Where the Heart Is (Oprah's Book Club (Paperback))").run()
 
